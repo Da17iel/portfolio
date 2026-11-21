@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.draft);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<Layout title={project.data.title} description={project.data.description}>
+  <a href="/projects" class="text-sm text-sky-400 hover:underline">← All projects</a>
+  <h1 class="mt-4 text-4xl font-bold">{project.data.title}</h1>
+  <article class="prose prose-invert prose-headings:text-sky-300 prose-a:text-sky-400 mt-8 max-w-none">
+    <Content />
+  </article>
+</Layout>

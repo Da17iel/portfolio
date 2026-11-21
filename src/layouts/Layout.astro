@@ -1,0 +1,30 @@
+---
+import '../styles/global.css';
+const { title, description = 'Portfolio of a System Engineer' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-200 antialiased">
+    <header class="border-b border-slate-800">
+      <nav class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+        <a href="/" class="font-semibold text-sky-400">Daniel Greil</a>
+        <div class="flex gap-6 text-sm">
+          <a href="/" class="hover:text-sky-400">Home</a>
+          <a href="/projects" class="hover:text-sky-400">Projects</a>
+        </div>
+      </nav>
+    </header>
+    <main class="mx-auto max-w-4xl px-6 py-12">
+      <slot />
+    </main>
+    <footer class="border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+      © {new Date().getFullYear()} Daniel Greil
+    </footer>
+  </body>
+</html>
