@@ -10,10 +10,22 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content } = await render(project);
 ---
-<Layout title={project.data.title} description={project.data.description}>
-  <a href="/projects" class="text-sm text-sky-400 hover:underline">← All projects</a>
-  <h1 class="mt-4 text-4xl font-bold">{project.data.title}</h1>
-  <article class="prose prose-invert prose-headings:text-sky-300 prose-a:text-sky-400 mt-8 max-w-none">
-    <Content />
-  </article>
+<Layout title={`${project.data.title} | Daniel Greil`} description={project.data.description} image={project.data.image}>
+  <section class="section">
+    <div class="container">
+      <a class="button" href="/projects">← Zur Projektübersicht</a>
+      <h1 class="page-title" style="margin-top:1.25rem;">{project.data.title}</h1>
+      <time datetime={project.data.date.toISOString()} style="color:var(--muted)">
+        {project.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long', day: 'numeric' })}
+      </time>
+      <div class="tags">
+        {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+      {project.data.image && <img class="detail-cover" src={project.data.image} alt={`Titelbild für ${project.data.title}`} />}
+      <article class="prose prose-lg">
+        <Content />
+      </article>
+      {project.data.repo && <p><a class="button" href={project.data.repo} target="_blank" rel="noopener noreferrer">GitHub-Repository ↗</a></p>}
+    </div>
+  </section>
 </Layout>

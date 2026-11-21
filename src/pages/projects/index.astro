@@ -4,24 +4,67 @@ import Layout from '../../layouts/Layout.astro';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort();
 ---
-<Layout title="Projects">
-  <h1 class="mb-8 text-3xl font-bold">Projects</h1>
-  <div class="grid gap-6 sm:grid-cols-2">
-    {projects.map((p) => (
-      <a href={`/projects/${p.id}`}
-         class="rounded-xl border border-slate-800 bg-slate-900 p-6 transition hover:border-sky-500">
-        <time class="text-xs text-slate-500">
-          {p.data.date.toLocaleDateString('en-GB', { year: 'numeric', month: 'short' })}
-        </time>
-        <h2 class="mt-1 text-xl font-semibold text-sky-400">{p.data.title}</h2>
-        <p class="mt-2 text-sm text-slate-400">{p.data.description}</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          {p.data.tags.map((t) => (
-            <span class="rounded-full bg-blue-950 px-2.5 py-0.5 text-xs text-sky-300">{t}</span>
-          ))}
-        </div>
-      </a>
-    ))}
-  </div>
+<Layout title="Projekte | Daniel Greil" description="Ausgewählte Projekte in Linux, Software und System Engineering">
+  <section class="section">
+    <div class="container">
+      <h1 class="page-title">Projekte</h1>
+      <p class="lead">Praktische Lösungen aus Linux, Softwareentwicklung und Systemtechnik.</p>
+
+      <div class="filter-bar" aria-label="Projekt nach Tags filtern">
+        <button class="tag" type="button" data-tag="" aria-pressed="true">Alle</button>
+        {tags.map((tag) => <button class="tag" type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
+      </div>
+
+      <div class="project-grid" id="project-grid">
+        {projects.map((p) => (
+          <a href={`/projects/${p.id}`} class="project-card" data-project-tags={p.data.tags.join('|')}>
+            {p.data.image && <img class="project-cover" src={p.data.image} alt={`Vorschau für ${p.data.title}`} />}
+            {!p.data.image && <div class="project-cover" aria-hidden="true"></div>}
+            <div class="project-body">
+              <time datetime={p.data.date.toISOString()}>
+                {p.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
+              </time>
+              <h2>{p.data.title}</h2>
+              <p>{p.data.description}</p>
+              <div class="tags">
+                {p.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      <div class="empty-state" id="empty-state" hidden>Keine Projekte passen zu diesem Filter.</div>
+    </div>
+  </section>
+  <script is:inline>
+    const buttons = [...document.querySelectorAll('[data-tag]')];
+    const cards = [...document.querySelectorAll('[data-project-tags]')];
+    const empty = document.getElementById('empty-state');
+    const selected = new Set(new URLSearchParams(location.search).get('tags')?.split(',').filter(Boolean) ?? []);
+
+    function applyFilters() {
+      let visible = 0;
+      for (const card of cards) {
+        const tags = card.dataset.projectTags?.split('|') ?? [];
+        const show = selected.size === 0 || tags.some((tag) => selected.has(tag));
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.tag === '' ? String(selected.size === 0) : String(selected.has(button.dataset.tag))));
+      if (empty) empty.hidden = visible !== 0;
+      const params = new URLSearchParams(location.search);
+      if (selected.size) params.set('tags', [...selected].join(',')); else params.delete('tags');
+      history.replaceState({}, '', `${location.pathname}${params.toString() ? `?${params}` : ''}`);
+    }
+
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const tag = button.dataset.tag ?? '';
+      if (!tag) selected.clear();
+      else if (selected.has(tag)) selected.delete(tag); else selected.add(tag);
+      applyFilters();
+    }));
+    applyFilters();
+  </script>
 </Layout>

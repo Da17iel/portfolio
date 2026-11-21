@@ -1,41 +1,53 @@
-# Astro Starter Kit: Minimal
+# Portfolio
 
-```sh
-npm create astro@latest -- --template minimal
+Persönliche Portfolio-Webseite von Daniel Greil, umgesetzt mit Astro und Tailwind CSS.
+
+## Lokal starten
+
+```bash
+npm install
+npm run dev
 ```
 
-## 🚀 Project Structure
+Die Website ist danach unter `http://localhost:4321` erreichbar.
 
-Inside of your Astro project, you'll see the following folders and files:
+## Neues Projekt hinzufügen
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Eine Markdown-Datei in `src/content/projects/` erstellen:
+
+```markdown
+---
+title: "Projektname"
+description: "Kurze Zusammenfassung"
+date: 2026-11-21
+tags: ["Hardware", "Software"]
+image: "/images/projekt.jpg"
+repo: "https://github.com/benutzer/repository"
+draft: false
+---
+
+## Inhalt
+
+Markdown-Inhalte können Überschriften, Listen, Bilder und Code-Blöcke enthalten.
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+`image`, `repo` und `draft` sind optional. Tags werden in der Projektübersicht automatisch gesammelt.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Prüfung und Build
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+npm run build
+npm run preview
+```
 
-## 🧞 Commands
+Das statische Ergebnis liegt in `dist/`.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+### GitHub Pages
 
-## 👀 Want to learn more?
+Astro mit der Base-URL des Repositorys konfigurieren, danach `npm run build`. Den Inhalt von `dist/` auf den `gh-pages`-Branch oder über einen GitHub Actions Workflow veröffentlichen.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+### Vercel
+
+Das Repository in Vercel importieren. Vercel erkennt Astro automatisch und verwendet Build-Befehl `npm run build` sowie Output-Verzeichnis `dist`.
