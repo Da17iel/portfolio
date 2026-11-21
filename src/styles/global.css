@@ -15,15 +15,15 @@
 }
 :root.dark {
   color-scheme: dark;
-  --page: #0b1120;
-  --surface: #111827;
-  --surface-soft: #172554;
-  --text: #e5e7eb;
-  --muted: #aab6c8;
-  --border: #263449;
+  --page: #101010;
+  --surface: #171717;
+  --surface-soft: #242424;
+  --text: #f2f2f2;
+  --muted: #b3b3b3;
+  --border: #303030;
   --primary: #60a5fa;
   --primary-hover: #93c5fd;
-  --header: rgba(11, 17, 32, 0.92);
+  --header: rgba(16, 16, 16, 0.92);
 }
 html { scroll-behavior: smooth; background: var(--page); }
 body {
@@ -81,10 +81,12 @@ button, input { font: inherit; }
 .card h3 { margin: 0 0 0.45rem; font-size: 1.05rem; }
 .card p { margin: 0; color: var(--muted); line-height: 1.65; }
 .timeline { display: grid; gap: 1rem; border-left: 2px solid var(--border); margin-left: 0.65rem; padding-left: 1.5rem; }
-.timeline-item { position: relative; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.25rem; }
+.timeline-item { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.25rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); padding: 1.25rem; }
 .timeline-item::before { content: ""; position: absolute; left: -1.95rem; top: 1.55rem; width: 12px; height: 12px; border: 3px solid var(--page); border-radius: 50%; background: var(--primary); }
 .timeline-item time { color: var(--primary); font-size: 0.82rem; font-weight: 800; }
 .timeline-item h3 { margin: 0.35rem 0; }
+.timeline-content { min-width: 0; }
+.timeline-image { width: min(220px, 36vw); aspect-ratio: 16 / 10; border: 1px solid var(--border); border-radius: 0.75rem; object-fit: cover; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .project-card { overflow: hidden; display: block; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); transition: transform 180ms ease, border-color 180ms ease; }
 .project-card:hover { transform: translateY(-4px); border-color: var(--primary); }
@@ -116,5 +118,7 @@ button, input { font: inherit; }
   .hero { min-height: auto; }
   .portrait { max-width: 280px; }
   .cards, .project-grid { grid-template-columns: 1fr; }
+  .timeline-item { grid-template-columns: 1fr; }
+  .timeline-image { width: 100%; }
   .section-heading, .footer-inner { align-items: flex-start; flex-direction: column; }
 }

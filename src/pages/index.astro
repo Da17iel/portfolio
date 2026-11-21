@@ -5,6 +5,23 @@ import Layout from '../layouts/Layout.astro';
 const projects = (await getCollection('projects', (project) => !project.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
+
+const careerSteps = [
+  {
+    period: 'Aktuell',
+    title: 'Junior Linux Systems Engineer',
+    text: 'Praxisorientierte Arbeit in Linux, Infrastruktur und Systemtechnik.',
+    image: undefined,
+    imageAlt: undefined,
+  },
+  {
+    period: 'Ausbildung & Projekte',
+    title: 'Praxisnahe Systemlösungen',
+    text: 'Entwicklung eigener Tools, Homelab-Infrastruktur und automatisierter Dienste.',
+    image: undefined,
+    imageAlt: undefined,
+  },
+];
 ---
 <Layout title="Daniel Greil | Junior Linux Systems Engineer">
   <section class="hero">
@@ -88,16 +105,23 @@ const projects = (await getCollection('projects', (project) => !project.data.dra
     <div class="container">
       <div class="section-heading"><h2>Mein Werdegang</h2></div>
       <div class="timeline">
-        <article class="timeline-item">
-          <time>Aktuell</time>
-          <h3>Junior Linux Systems Engineer</h3>
-          <p class="lead">Praxisorientierte Arbeit in Linux, Infrastruktur und Systemtechnik.</p>
-        </article>
-        <article class="timeline-item">
-          <time>Ausbildung &amp; Projekte</time>
-          <h3>Praxisnahe Systemlösungen</h3>
-          <p class="lead">Entwicklung eigener Tools, Homelab-Infrastruktur und automatisierter Dienste.</p>
-        </article>
+        {careerSteps.map((step) => (
+          <article class="timeline-item">
+            <div class="timeline-content">
+              <time>{step.period}</time>
+              <h3>{step.title}</h3>
+              <p class="lead">{step.text}</p>
+            </div>
+            {step.image && (
+              <img
+                class="timeline-image"
+                src={step.image}
+                alt={step.imageAlt ?? `Bild zu ${step.title}`}
+                loading="lazy"
+              />
+            )}
+          </article>
+        ))}
       </div>
     </div>
   </section>
