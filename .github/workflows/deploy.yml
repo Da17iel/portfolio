@@ -16,8 +16,4 @@ jobs:
       - run: npm ci
       - run: npm run build
       - name: Deploy
-        run: |
-          echo "${{ secrets.DEPLOY_KEY }}" > $RUNNER_TEMP/key
-          chmod 600 $RUNNER_TEMP/key
-          rsync -av --delete -e "ssh -i $RUNNER_TEMP/key" dist/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
-          rm $RUNNER_TEMP/key
+        run: rsync -av --delete -e "ssh -i ${{ secrets.SSH_DEPLOYMENT_KEY_PATH }}" dist/ ${{ secrets.WEBSERVER_DEPLOYMENT_USER }}@${{ secrets.WEBSERVER_IP_ADDRESS }}:${{ secrets.WEBSERVER_WEBSITE_PATH }}
