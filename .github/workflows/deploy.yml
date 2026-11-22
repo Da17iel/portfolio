@@ -1,32 +1,23 @@
-name: Build and Deploy
+name: Deploy
 on:
-  workflow_dispatch
-#  push:
-#    branches: [main]
+  workflow_dispatch:
+  push:
+    branches: [main]
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-
       - run: npm ci
       - run: npm run build
-
-      - name: Configure SSH
+      - name: Deploy
         run: |
-          install -m 700 -d ~/.ssh
-          echo "${{ secrets.DEPLOY_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -p ${{ secrets.DEPLOY_PORT }} ${{ secrets.DEPLOY_HOST }} >> ~/.ssh/known_hosts
-
-      - name: Upload to LXC
-        run: |
-          rsync -az --delete \
-            -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
-            dist/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:/var/www/portfolio/
+          echo "${{ secrets.DEPLOY_KEY }}" > $RUNNER_TEMP/key
+          chmod 600 $RUNNER_TEMP/key
+          rsync -av --delete -e "ssh -i $RUNNER_TEMP/key" dist/ ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}
+          rm $RUNNER_TEMP/key
