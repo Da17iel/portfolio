@@ -11,43 +11,58 @@ const careerSteps = [
     period: 'Sep 2026 - Heute',
     title: 'Arbeit als Junior Linux Systems Engineer',
     text: 'Im Moment arbeite ich bei der Wittwer IT Services in Winterthur. Meine Aufgaben spannen sich von der einfachen Datenbankmigration bis zum Aufbau von Kubernetes-Clustern und noch weiter.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'top',
+    images: [
+      { src: '/images/Wittwer-IT-Services-Logo.png', alt: 'Logo von Wittwer IT Services' },
+    ],
   },
   {
     period: 'Sep 2024 - Sep 2026',
     title: 'Anstellung bei dem MegaCAD Center Schweiz',
     text: 'Auch nach dem Militär habe ich bei meinem ehemaligen Lehrbetrieb weiter gearbeitet. Ende 2025 war mein Arbeitgeber aber gezwungen, grosse Umstellungen zu machen. Ich habe ihn während der ganzen Zeit unterstützt. Während dieser Umstellung hatte ich die Chance, mehrere neue Tools zu programmieren, ehemalige Systeme herunterzunehmen und langjährige Kunden über die kommenden Veränderungen zu informieren.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'right',
+    images: [
+      { src: '/images/MegaCAD-Logo-von-draussen.jpeg', alt: 'MegaCAD Center Schweiz von aussen' },
+    ],
   },
   {
     period: 'Mai 2025 - Heute',
     title: 'Start WISS Lehrgang als Dipl. Informatiker HF',
     text: 'Da ich mich in der Informatik weiterbilden wollte, habe ich mich entschieden, nach dem Militär einen Lehrgang bei der WISS als Dipl. Informatiker zu starten. Mithilfe der WISS möchte ich meine Kompetenzen im Bereich Informatik und Teamführung verbessern.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'left',
+    images: [
+      { src: '/images/WISS-Logo.jpg', alt: 'Logo der WISS' },
+    ],
   },
   {
     period: 'Jan 2025 - Mai 2025',
     title: 'Militärdienst',
     text: 'Nach einer kurzen Pause habe ich im Januar 2025 den Militärdienst angetreten. Im Militär habe ich die Funktion Funkaufklärer gewählt. Innerhalb dieser Funktion durfte ich regelmässig mit neuer und spannender Technik in Kontakt treten.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'right',
+    images: [
+      { src: '/images/Militaer-Zug.jpg', alt: 'Militärzug während des Dienstes' },
+      { src: '/images/Militaer-Daniel.jpg', alt: 'Daniel während des Militärdienstes' },
+    ],
   },
   {
     period: 'Aug 2020 - Aug 2024',
     title: 'Berufsschule an der TBZ',
     text: 'Parallel zur Lehre habe ich die TBZ in Zürich besucht. Hier habe ich wöchentlich circa 2 Tage pro Woche verbracht. Während des Unterrichts konnten wir viele Bereiche der Informatik kennenlernen und haben so gelernt, wie wir uns in der heutigen Zeit in der Informatik orientieren. Die Schule habe ich mit einer Durchschnittsnote von 5.3 abgeschlossen. Mir ist bewusst, dass Schulnoten im Berufsalltag nicht wichtig sind. Dennoch beweist mein schulisches Schlussergebnis, dass ich ein Interesse in der Informatik habe und bereit bin, die nötige Leistung zu erbringen.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'left',
+    images: [
+      { src: '/images/TBZ-Logo.png', alt: 'Logo der TBZ' },
+      { src: '/images/TBZ-von-aussen.jpg', alt: 'Gebäude der TBZ in Zürich' },
+      { src: '/images/Abschlussfeier.jpg', alt: 'Abschlussfeier der Lehre' },
+    ],
   },
   {
     period: 'Aug 2020 - Aug 2024',
     title: 'Lehre bei dem MegaCAD Center Schweiz',
     text: 'Meine Lehre habe ich als Betriebsinformatiker bei dem MegaCAD Center (Schweiz) abgeschlossen. Bei dem MegaCAD Center Schweiz, verkaufen und supporten wir das CAD-Programm MegaCAD. Das ist ein in Deutschland entwickeltes CAD-Programm.',
-    image: undefined,
-    imageAlt: undefined,
+    imagePosition: 'right',
+    images: [
+      { src: '/images/MegaCAD-firma-von-aussen-alt.png', alt: 'MegaCAD Center Schweiz von aussen' },
+    ],
   },
 ];
 ---
@@ -134,19 +149,46 @@ const careerSteps = [
       <div class="section-heading"><h2>Mein Werdegang</h2></div>
       <div class="timeline">
         {careerSteps.map((step) => (
-          <article class="timeline-item">
+          <article class="timeline-item" data-image-position={step.imagePosition}>
             <div class="timeline-content">
               <time>{step.period}</time>
               <h3>{step.title}</h3>
-              <p class="lead">{step.text}</p>
+              <p class="timeline-copy">{step.text}</p>
             </div>
-            {step.image && (
-              <img
-                class="timeline-image"
-                src={step.image}
-                alt={step.imageAlt ?? `Bild zu ${step.title}`}
-                loading="lazy"
-              />
+            {step.images.length > 0 && (
+              <div class="timeline-gallery" data-carousel role="region" aria-label={`Bilder: ${step.title}`} aria-roledescription="Karussell">
+                <div class="timeline-gallery-slides">
+                  {step.images.map((image, index) => (
+                    <figure
+                      class={`timeline-slide${index === 0 ? ' is-active' : ''}`}
+                      data-slide
+                      hidden={index !== 0}
+                      role="group"
+                      aria-roledescription="Folie"
+                      aria-label={`${index + 1} von ${step.images.length}`}
+                    >
+                      <img src={image.src} alt={image.alt} loading="lazy" />
+                    </figure>
+                  ))}
+                </div>
+                {step.images.length > 1 && (
+                  <div class="timeline-gallery-controls" aria-label="Bildsteuerung">
+                    <button class="gallery-arrow" type="button" data-previous aria-label="Vorheriges Bild">‹</button>
+                    <div class="gallery-dots">
+                      {step.images.map((image, index) => (
+                        <button
+                          class="gallery-dot"
+                          type="button"
+                          data-slide-to={index}
+                          aria-label={`Bild ${index + 1} anzeigen: ${image.alt}`}
+                          aria-current={index === 0 ? 'true' : undefined}
+                        />
+                      ))}
+                    </div>
+                    <button class="gallery-arrow" type="button" data-next aria-label="Nächstes Bild">›</button>
+                  </div>
+                )}
+              </div>
             )}
           </article>
         ))}
@@ -167,3 +209,52 @@ const careerSteps = [
     </div>
   </section>
 </Layout>
+
+<script>
+  const carousels = document.querySelectorAll<HTMLElement>('[data-carousel]');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  carousels.forEach((carousel) => {
+    const slides = [...carousel.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-slide-to]')];
+    if (slides.length < 2) return;
+
+    let activeIndex = 0;
+    let interval: number | undefined;
+
+    const showSlide = (index: number) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.hidden = false;
+        slide.classList.toggle('is-active', slideIndex === activeIndex);
+        slide.setAttribute('aria-hidden', String(slideIndex !== activeIndex));
+      });
+      dots.forEach((dot, dotIndex) => {
+        if (dotIndex === activeIndex) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    const stopRotation = () => {
+      window.clearInterval(interval);
+      interval = undefined;
+    };
+    const startRotation = () => {
+      if (reducedMotion || interval !== undefined) return;
+      interval = window.setInterval(() => showSlide(activeIndex + 1), 5000);
+    };
+
+    carousel.querySelector('[data-previous]')?.addEventListener('click', () => showSlide(activeIndex - 1));
+    carousel.querySelector('[data-next]')?.addEventListener('click', () => showSlide(activeIndex + 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => showSlide(index)));
+    carousel.addEventListener('mouseenter', stopRotation);
+    carousel.addEventListener('mouseleave', startRotation);
+    carousel.addEventListener('focusin', stopRotation);
+    carousel.addEventListener('focusout', (event) => {
+      if (!(event.relatedTarget instanceof Node) || !carousel.contains(event.relatedTarget)) startRotation();
+    });
+
+    showSlide(0);
+    startRotation();
+  });
+</script>
