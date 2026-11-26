@@ -22,7 +22,7 @@ const { Content } = await render(project);
         {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
       </div>
       {project.data.image && <img class="detail-cover" src={project.data.image} alt={`Titelbild für ${project.data.title}`} />}
-      <article class="prose prose-lg">
+      <article class:list={['prose', 'prose-lg', !project.data.image && 'project-content-no-image']}>
         <Content />
       </article>
       {project.data.repo && <p><a class="button" href={project.data.repo} target="_blank" rel="noopener noreferrer">GitHub-Repository ↗</a></p>}

@@ -117,7 +117,8 @@ button, input { font: inherit; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .project-card { overflow: hidden; display: block; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface); transition: transform 180ms ease, border-color 180ms ease; }
 .project-card:hover { transform: translateY(-4px); border-color: var(--primary); }
-.project-cover { aspect-ratio: 16 / 9; width: 100%; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--surface-soft), var(--surface)); object-fit: cover; }
+.project-cover { aspect-ratio: 16 / 9; width: 100%; border-bottom: 1px solid var(--border); background: linear-gradient(135deg, var(--surface-soft), var(--surface)); }
+img.project-cover { display: block; height: auto; aspect-ratio: auto; object-fit: contain; }
 .project-body { padding: 1.15rem; }
 .project-body time { color: var(--muted); font-size: 0.78rem; }
 .project-body h2, .project-body h3 { margin: 0.45rem 0; font-size: 1.15rem; }
@@ -127,12 +128,39 @@ button, input { font: inherit; }
 .tag[aria-pressed="true"] { border-color: var(--primary); background: var(--primary); color: white; }
 .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem; }
 .empty-state { border: 1px dashed var(--border); border-radius: 1rem; padding: 2.5rem 1rem; text-align: center; color: var(--muted); }
-.detail-cover { width: 100%; max-height: 460px; border: 1px solid var(--border); border-radius: 1rem; object-fit: cover; margin-block: 1.5rem; }
+.detail-cover { display: block; width: 100%; height: auto; border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border)); border-radius: 1.15rem; object-fit: contain; margin: 1.75rem auto; box-shadow: 0 16px 38px rgba(15, 23, 42, 0.12); }
 .prose { max-width: 760px; color: var(--text); }
+.project-content-no-image { margin-top: 1.75rem; }
 .prose :is(h1, h2, h3) { color: var(--text); letter-spacing: -0.025em; }
 .prose p, .prose li { color: var(--muted); line-height: 1.75; }
 .prose a { color: var(--primary); }
-.prose pre { border: 1px solid var(--border); border-radius: 0.75rem; background: #0f172a; }
+.prose :not(pre) > code { border: 1px solid var(--border); border-radius: 0.35rem; padding: 0.12em 0.35em; background: var(--surface-soft); color: var(--text); font-size: 0.88em; }
+.prose :not(pre) > code::before, .prose :not(pre) > code::after { content: none; }
+.prose pre.astro-code { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.75rem; padding: 1rem; }
+:root:not(.dark) .prose pre.astro-code { color: var(--shiki-light) !important; background-color: var(--shiki-light-bg) !important; }
+:root:not(.dark) .prose pre.astro-code span { color: var(--shiki-light) !important; }
+:root.dark .prose pre.astro-code { color: var(--shiki-dark) !important; background-color: var(--shiki-dark-bg) !important; }
+:root.dark .prose pre.astro-code span { color: var(--shiki-dark) !important; }
+.prose blockquote.callout { --callout-accent: var(--primary); margin: 1.5rem 0 2.5rem; border: 1px solid color-mix(in srgb, var(--callout-accent) 20%, var(--border)); border-left: 3px solid var(--callout-accent); border-radius: 0.9rem; padding: 1.1rem 1.25rem; background: linear-gradient(135deg, color-mix(in srgb, var(--callout-accent) 8%, var(--surface)), color-mix(in srgb, var(--callout-accent) 3%, var(--surface))); color: var(--text); font-style: normal; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
+.prose blockquote.callout p::before, .prose blockquote.callout p::after { content: none; }
+.prose blockquote.callout p, .prose blockquote.callout li { color: var(--text); font-size: clamp(0.98rem, 1.2vw, 1.08rem); font-weight: 500; line-height: 1.65; }
+.prose blockquote.callout > p:first-child { margin: 0; }
+.prose blockquote.callout > p + p { margin-top: 0.75rem; }
+.prose blockquote.callout .callout-message { display: flex; align-items: flex-start; gap: 0.85rem; }
+.prose blockquote.callout .callout-icon { width: 2rem; height: 2rem; flex: 0 0 2rem; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--callout-accent) 24%, transparent); border-radius: 0.65rem; background: color-mix(in srgb, var(--callout-accent) 12%, var(--surface)); color: var(--callout-accent); font-size: 1.1rem; line-height: 1; }
+.prose blockquote.callout .callout-content { min-width: 0; flex: 1; padding-top: 0.08rem; }
+.prose blockquote.callout .callout-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.prose blockquote.callout-tip { --callout-accent: #6d28d9; }
+.prose blockquote.callout-important { --callout-accent: #6d28d9; }
+.prose blockquote.callout-warning { --callout-accent: #a15a00; }
+.prose blockquote.callout-caution { --callout-accent: #b42332; }
+:root:not(.dark) .prose blockquote.callout-note { --callout-accent: #1769aa; }
+:root.dark .prose blockquote.callout-note { --callout-accent: #168cff; }
+:root.dark .prose blockquote.callout-tip, :root.dark .prose blockquote.callout-important { --callout-accent: #a78bfa; }
+:root.dark .prose blockquote.callout-warning { --callout-accent: #f0a33a; }
+:root.dark .prose blockquote.callout-caution { --callout-accent: #ff7272; }
+.prose .youtube-embed { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; margin: 1.75rem 0; border: 1px solid color-mix(in srgb, var(--primary) 18%, var(--border)); border-radius: 1rem; background: #0f172a; box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12); }
+.prose .youtube-embed iframe { display: block; width: 100%; height: 100%; border: 0; }
 .cta { border: 1px solid var(--border); border-radius: 1.25rem; background: var(--surface); padding: clamp(1.5rem, 5vw, 3.5rem); text-align: center; }
 .site-footer { border-top: 1px solid var(--border); padding-block: 1.5rem; color: var(--muted); font-size: 0.85rem; }
 .footer-inner { display: flex; justify-content: space-between; gap: 1rem; }

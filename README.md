@@ -33,6 +33,29 @@ Markdown-Inhalte können Überschriften, Listen, Bilder und Code-Blöcke enthalt
 
 `image`, `repo` und `draft` sind optional. Tags werden in der Projektübersicht automatisch gesammelt.
 
+### Markdown-Funktionen
+
+Externe Links mit `http://` oder `https://` öffnen automatisch in einem neuen Tab.
+
+YouTube-Videos mit der Video-ID oder URL einbetten:
+
+```markdown
+::youtube[GVMjk9pj2Cw]
+```
+
+Hinweis- und Warnboxen mit GitHub-artiger Callout-Syntax:
+
+```markdown
+> [!NOTE]
+> Ein Hinweistext.
+
+> [!WARNING]
+> Eine Warnung.
+```
+
+Unterstützte Typen: `NOTE`, `TIP`, `IMPORTANT`, `WARNING` und `CAUTION`.
+Für Zeilenumbrüche innerhalb eines Absatzes einen Zeilenumbruch in den Text setzen. Markdown-Listen, Absätze und Codeblöcke werden ebenfalls unterstützt.
+
 ## Prüfung und Build
 
 ```bash
