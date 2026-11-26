@@ -93,6 +93,13 @@ button, input { font: inherit; }
 .timeline-item h3 { margin: 0.35rem 0; }
 .timeline-content { min-width: 0; }
 .timeline-copy { max-width: 62ch; margin: 0.65rem 0 0; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+.timeline-copy p { margin: 0 0 0.75rem; white-space: pre-line; }
+.timeline-copy p:last-child { margin-bottom: 0; }
+.timeline-copy :is(ul, ol) { margin: 0.6rem 0 1rem; padding-left: 1.4rem; color: var(--muted); }
+.timeline-copy ul { list-style: disc; }
+.timeline-copy ol { list-style: decimal; }
+.timeline-copy li + li { margin-top: 0.25rem; }
+.timeline-copy h4 { margin: 1rem 0 0.5rem; color: var(--text); font-size: 1rem; }
 .timeline-gallery { position: relative; min-width: 0; overflow: hidden; border: 0; border-radius: 0.85rem; background: transparent; box-shadow: none; }
 .timeline-gallery-slides { position: relative; aspect-ratio: 4 / 3; }
 .timeline-slide { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; overflow: hidden; border-radius: 0.85rem; background: transparent; opacity: 0; transform: scale(1.015); transition: opacity 650ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 800ms cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s linear 650ms; visibility: hidden; }

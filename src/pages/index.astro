@@ -6,38 +6,68 @@ const projects = (await getCollection('projects', (project) => !project.data.dra
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
   .slice(0, 3);
 
-const careerSteps = [
+type CareerContentBlock =
+  | { type: 'paragraph'; text: string }
+  | { type: 'heading'; text: string }
+  | { type: 'list'; items: string[]; ordered?: boolean };
+
+type CareerStep = {
+  period: string;
+  title: string;
+  content: CareerContentBlock[];
+  imagePosition: 'top' | 'left' | 'right';
+  images: { src: string; alt: string }[];
+};
+
+const careerSteps: CareerStep[] = [
   {
     period: 'Sep 2026 - Heute',
     title: 'Arbeit als Junior Linux Systems Engineer',
-    text: 'Im Moment arbeite ich bei der Wittwer IT Services in Winterthur. Meine Aufgaben spannen sich von der einfachen Datenbankmigration bis zum Aufbau von Kubernetes-Clustern und noch weiter.',
+    content: [
+      { type: 'paragraph', text: 'Im Moment arbeite ich bei der Wittwer IT Services in Winterthur. Meine Aufgaben spannen sich von der einfachen Datenbankmigration bis zum Aufbau von Kubernetes-Clustern und noch weiter.' },
+    ],
     imagePosition: 'top',
     images: [
       { src: '/images/Wittwer-IT-Services-Logo.png', alt: 'Logo von Wittwer IT Services' },
     ],
   },
   {
-    period: 'Sep 2024 - Sep 2026',
-    title: 'Anstellung bei dem MegaCAD Center Schweiz',
-    text: 'Auch nach dem Militär habe ich bei meinem ehemaligen Lehrbetrieb weiter gearbeitet. Ende 2025 war mein Arbeitgeber aber gezwungen, grosse Umstellungen zu machen. Ich habe ihn während der ganzen Zeit unterstützt. Während dieser Umstellung hatte ich die Chance, mehrere neue Tools zu programmieren, ehemalige Systeme herunterzunehmen und langjährige Kunden über die kommenden Veränderungen zu informieren.',
-    imagePosition: 'right',
-    images: [
-      { src: '/images/MegaCAD-Logo-von-draussen.jpeg', alt: 'MegaCAD Center Schweiz von aussen' },
-    ],
-  },
-  {
     period: 'Mai 2025 - Heute',
     title: 'Start WISS Lehrgang als Dipl. Informatiker HF',
-    text: 'Da ich mich in der Informatik weiterbilden wollte, habe ich mich entschieden, nach dem Militär einen Lehrgang bei der WISS als Dipl. Informatiker zu starten. Mithilfe der WISS möchte ich meine Kompetenzen im Bereich Informatik und Teamführung verbessern.',
-    imagePosition: 'left',
+    content: [
+      { type: 'paragraph', text: 'Da ich mich in der Informatik weiterbilden wollte, habe ich mich entschieden, nach dem Militär einen Lehrgang bei der WISS als Dipl. Informatiker zu starten. Mithilfe der WISS möchte ich meine Kompetenzen im Bereich Informatik und Teamführung verbessern.' },
+    ],
+    imagePosition: 'right',
     images: [
       { src: '/images/WISS-Logo.jpg', alt: 'Logo der WISS' },
     ],
   },
   {
+    period: 'Sep 2024 - Sep 2026',
+    title: 'Anstellung bei dem MegaCAD Center Schweiz',
+    content: [
+      { type: 'paragraph', text: 'Auch nach dem Militär habe ich bei meinem ehemaligen Lehrbetrieb weiter gearbeitet. Ende 2025 war mein Arbeitgeber aber gezwungen, grosse Umstellungen zu machen. Ich habe ihn während der ganzen Zeit unterstützt. Während dieser Umstellung hatte ich die Chance, mehrere neue Tools zu programmieren, ehemalige Systeme herunterzunehmen und langjährige Kunden über die kommenden Veränderungen zu informieren.' },
+      { type: 'paragraph', text: 'Meine Hauptaufgaben bei der MegaCAD waren:' },
+      { type: 'list', items: [
+        'Aufbau und Instandhaltung der lokalen IT-Infrastruktur',
+        'Entwicklung von internen Tools mithilfe von JavaScript, PHP, C# und XProfan',
+        'Verwaltung der Webdienste und Websites',
+        'Sicherstellung der Backup- und Wiederherstellungsprozesse',
+        'Support der verkauften CAD-Software und Lehrlingsbetreuung',
+        'Internen Sicherheitsmassnahmen gegenüber der Aussenwelt stärken',
+      ] }
+    ],
+    imagePosition: 'left',
+    images: [
+      { src: '/images/MegaCAD-Logo-von-draussen.jpeg', alt: 'MegaCAD Center Schweiz von aussen' },
+    ],
+  },
+  {
     period: 'Jan 2025 - Mai 2025',
     title: 'Militärdienst',
-    text: 'Nach einer kurzen Pause habe ich im Januar 2025 den Militärdienst angetreten. Im Militär habe ich die Funktion Funkaufklärer gewählt. Innerhalb dieser Funktion durfte ich regelmässig mit neuer und spannender Technik in Kontakt treten.',
+    content: [
+      { type: 'paragraph', text: 'Nach einer kurzen Pause habe ich im Januar 2025 den Militärdienst angetreten. Im Militär habe ich die Funktion Funkaufklärer gewählt. Innerhalb dieser Funktion durfte ich regelmässig mit neuer und spannender Technik in Kontakt treten.' },
+    ],
     imagePosition: 'right',
     images: [
       { src: '/images/Militaer-Zug.jpg', alt: 'Militärzug während des Dienstes' },
@@ -47,7 +77,9 @@ const careerSteps = [
   {
     period: 'Aug 2020 - Aug 2024',
     title: 'Berufsschule an der TBZ',
-    text: 'Parallel zur Lehre habe ich die TBZ in Zürich besucht. Hier habe ich wöchentlich circa 2 Tage pro Woche verbracht. Während des Unterrichts konnten wir viele Bereiche der Informatik kennenlernen und haben so gelernt, wie wir uns in der heutigen Zeit in der Informatik orientieren. Die Schule habe ich mit einer Durchschnittsnote von 5.3 abgeschlossen. Mir ist bewusst, dass Schulnoten im Berufsalltag nicht wichtig sind. Dennoch beweist mein schulisches Schlussergebnis, dass ich ein Interesse in der Informatik habe und bereit bin, die nötige Leistung zu erbringen.',
+    content: [
+      { type: 'paragraph', text: 'Parallel zur Lehre habe ich die TBZ in Zürich besucht. Hier habe ich wöchentlich circa 2 Tage pro Woche verbracht. Während des Unterrichts konnten wir viele Bereiche der Informatik kennenlernen und haben so gelernt, wie wir uns in der heutigen Zeit in der Informatik orientieren. Die Schule habe ich mit einer Durchschnittsnote von 5.3 abgeschlossen. Mir ist bewusst, dass Schulnoten im Berufsalltag nicht wichtig sind. Dennoch beweist mein schulisches Schlussergebnis, dass ich ein Interesse in der Informatik habe und bereit bin, die nötige Leistung zu erbringen.' },
+    ],
     imagePosition: 'left',
     images: [
       { src: '/images/TBZ-Logo.png', alt: 'Logo der TBZ' },
@@ -58,7 +90,9 @@ const careerSteps = [
   {
     period: 'Aug 2020 - Aug 2024',
     title: 'Lehre bei dem MegaCAD Center Schweiz',
-    text: 'Meine Lehre habe ich als Betriebsinformatiker bei dem MegaCAD Center (Schweiz) abgeschlossen. Bei dem MegaCAD Center Schweiz, verkaufen und supporten wir das CAD-Programm MegaCAD. Das ist ein in Deutschland entwickeltes CAD-Programm.',
+    content: [
+      { type: 'paragraph', text: 'Meine Lehre habe ich als Betriebsinformatiker bei dem MegaCAD Center (Schweiz) abgeschlossen. Bei dem MegaCAD Center Schweiz, verkaufen und supporten wir das CAD-Programm MegaCAD. Das ist ein in Deutschland entwickeltes CAD-Programm.' },
+    ],
     imagePosition: 'right',
     images: [
       { src: '/images/MegaCAD-firma-von-aussen-alt.png', alt: 'MegaCAD Center Schweiz von aussen' },
@@ -153,7 +187,15 @@ const careerSteps = [
             <div class="timeline-content">
               <time>{step.period}</time>
               <h3>{step.title}</h3>
-              <p class="timeline-copy">{step.text}</p>
+              <div class="timeline-copy">
+                {step.content.map((block) => {
+                  if (block.type === 'paragraph') return <p>{block.text}</p>;
+                  if (block.type === 'heading') return <h4>{block.text}</h4>;
+                  return block.ordered
+                    ? <ol>{block.items.map((item) => <li>{item}</li>)}</ol>
+                    : <ul>{block.items.map((item) => <li>{item}</li>)}</ul>;
+                })}
+              </div>
             </div>
             {step.images.length > 0 && (
               <div class="timeline-gallery" data-carousel role="region" aria-label={`Bilder: ${step.title}`} aria-roledescription="Karussell">
