@@ -2,7 +2,7 @@
 title: "Jellyfin Media Server"
 description: "Privater Medienserver mit Docker, DDNS und Reverse Proxy."
 date: 2026-04-05
-tags: ["Hardware", "System Engineering"]
+tags: ["Software", "System Engineering"]
 image: "/images/projects/jellyfin-on-nas/jellyfin-interface.png"
 draft: false
 ---
