@@ -8,8 +8,8 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
 <Layout title="Kontakt | Daniel Greil" description="Kontaktinformationen von Daniel Greil">
   <section class="section">
     <div class="container contact">
-      <span class="eyebrow">Kontakt</span>
       <h1 class="page-title">Kontaktieren Sie mich</h1>
+      <p class="lead">Führen Sie dazu das Skript im Terminal aus.</p>
 
       <div class="term" id="term">
         <div class="term-bar" aria-hidden="true">
@@ -39,9 +39,9 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
         <template id="contact-output">
           <p class="t-muted">Kontaktinformationen werden geladen … <span class="t-ok">OK</span></p>
           <p>&nbsp;</p>
-          <p>Hallo! Schön, dass Sie hier sind.</p>
-          <p>Ich suche eine Gelegenheit im Linux- und Systemumfeld und freue mich</p>
-          <p>über eine persönliche Nachricht zu Ihrer Stelle oder Ihrem Team.</p>
+          <p>Guten Tag</p>
+          <p>Ich arbeite im Linux- und System-Engineering Umfeld und freue mich</p>
+          <p>mit Ihnen oder Ihrem Team in Kontakt zu treten. </p>
           <p>&nbsp;</p>
           <p>Am besten erreichen Sie mich per E-Mail. Ich antworte in der Regel</p>
           <p>innerhalb von 2-3 Werktagen.</p>
@@ -68,8 +68,6 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
 </Layout>
 
 <style>
-  .contact .page-title { margin-top: 0.5rem; }
-
   .term {
     --t-bg: #0d1117;
     --t-bar: #161b22;
@@ -101,7 +99,15 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
   .term-dot:nth-child(3) { background: #28c840; }
   .term-title { flex: 1; text-align: center; margin-right: 52px; color: var(--t-muted); font-size: 0.8rem; }
 
-  .term-body { min-height: 340px; padding: 1.1rem 1.25rem 1.4rem; cursor: text; }
+  .term-body {
+    min-height: 340px; max-height: min(520px, 70vh);
+    overflow-y: auto; overscroll-behavior: contain;
+    padding: 1.1rem 1.25rem 1.4rem; cursor: text;
+    scrollbar-width: thin; scrollbar-color: #30363d transparent;
+  }
+  .term-body::-webkit-scrollbar { width: 10px; }
+  .term-body::-webkit-scrollbar-thumb { background: #30363d; border-radius: 999px; border: 2px solid var(--t-bg); }
+  .term-body::-webkit-scrollbar-thumb:hover { background: #484f58; }
   .term-log :global(p), .term-noscript p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .term-log :global(a), .term-noscript a { color: var(--t-blue); text-decoration: underline; text-underline-offset: 3px; }
   .term-log :global(a:hover) { color: #a5d6ff; }
@@ -141,6 +147,10 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
   const template = document.getElementById('contact-output') as HTMLTemplateElement;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Keep the newest output (and the prompt) in view once the terminal overflows.
+  new MutationObserver(() => { body.scrollTop = body.scrollHeight; })
+    .observe(body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+
   let busy = false;
   let remaining = AUTO_RUN_SECONDS;
   let timer: number | undefined = window.setInterval(() => {
@@ -173,7 +183,6 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
   async function print(nodes: Iterable<Node>, delay = 70) {
     for (const node of nodes) {
       log.append(node.cloneNode(true));
-      body.scrollIntoView({ block: 'nearest' });
       await sleep(delay);
     }
   }
@@ -247,6 +256,6 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
   // Clicking anywhere in the terminal focuses the prompt (but keep links clickable).
   body.addEventListener('click', (event) => {
     if ((event.target as HTMLElement).closest('a')) return;
-    if (!window.getSelection()?.toString()) input.focus();
+    if (!window.getSelection()?.toString()) input.focus({ preventScroll: true });
   });
 </script>

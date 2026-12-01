@@ -58,6 +58,7 @@ button, input { font: inherit; }
 .hero { min-height: 620px; display: grid; align-items: center; }
 .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: clamp(2rem, 8vw, 6rem); }
 .eyebrow { color: var(--primary); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero .eyebrow { display: block; margin-bottom: 2rem; }
 .display { max-width: 780px; margin: 0.75rem 0 1.25rem; font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: 0.98; letter-spacing: -0.06em; }
 .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.75; }
 .portrait { width: 100%; aspect-ratio: 4 / 5; border: 1px solid var(--border); border-radius: 1.5rem; object-fit: cover; box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12); }
