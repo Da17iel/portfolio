@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  /** Heading level of the title, depending on where the card is used. */
+  heading?: 'h2' | 'h3';
+  [attr: `data-${string}`]: string;
+}
+
+const { project, heading: Heading = 'h2', ...attrs } = Astro.props;
+const { title, description, date, tags, image } = project.data;
+---
+<a href={`/projects/${project.id}`} class="project-card" {...attrs}>
+  <div class="project-media">
+    {image
+      ? <img class="project-cover" src={image} alt={`Vorschau für ${title}`} loading="lazy" decoding="async" />
+      : <div class="project-cover project-cover-empty" aria-hidden="true"><span>~/{project.id}</span></div>}
+  </div>
+  <div class="project-body">
+    <time datetime={date.toISOString()}>
+      {date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
+    </time>
+    <Heading>{title}</Heading>
+    <p>{description}</p>
+    <div class="tags">
+      {tags.map((tag) => <span class="tag">{tag}</span>)}
+    </div>
+  </div>
+</a>

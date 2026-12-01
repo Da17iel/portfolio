@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
 
 const projects = (await getCollection('projects', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -21,25 +22,7 @@ const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort
       </div>
 
       <div class="project-grid" id="project-grid">
-        {projects.map((p) => (
-          <a href={`/projects/${p.id}`} class="project-card" data-project-tags={p.data.tags.join('|')}>
-            <div class="project-media">
-              {p.data.image
-                ? <img class="project-cover" src={p.data.image} alt={`Vorschau für ${p.data.title}`} loading="lazy" decoding="async" />
-                : <div class="project-cover project-cover-empty" aria-hidden="true"><span>~/{p.id}</span></div>}
-            </div>
-            <div class="project-body">
-              <time datetime={p.data.date.toISOString()}>
-                {p.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
-              </time>
-              <h2>{p.data.title}</h2>
-              <p>{p.data.description}</p>
-              <div class="tags">
-                {p.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-              </div>
-            </div>
-          </a>
-        ))}
+        {projects.map((p) => <ProjectCard project={p} data-project-tags={p.data.tags.join('|')} />)}
       </div>
       <div class="empty-state" id="empty-state" hidden>Keine Projekte passen zu diesem Filter.</div>
     </div>

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
 import Layout from '../layouts/Layout.astro';
 
 const projects = (await getCollection('projects', (project) => !project.data.draft))
@@ -215,23 +216,7 @@ const tools: Tool[] = [
         <a class="button" href="/projects">Alle Projekte</a>
       </div>
       <div class="project-grid">
-        {projects.map((project) => (
-          <a class="project-card" href={`/projects/${project.id}`}>
-            {project.data.image
-              ? <img class="project-cover" src={project.data.image} alt={`Vorschau für ${project.data.title}`} />
-              : <div class="project-cover" aria-hidden="true"></div>}
-            <div class="project-body">
-              <time datetime={project.data.date.toISOString()}>
-                {project.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
-              </time>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.description}</p>
-              <div class="tags">
-                {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-              </div>
-            </div>
-          </a>
-        ))}
+        {projects.map((project) => <ProjectCard project={project} heading="h3" />)}
       </div>
     </div>
   </section>
