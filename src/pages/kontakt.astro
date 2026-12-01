@@ -1,26 +1,252 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+const email = 'jobs.danielgreil@gmail.com';
+const github = 'https://github.com/Da17iel';
+const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
 ---
 <Layout title="Kontakt | Daniel Greil" description="Kontaktinformationen von Daniel Greil">
   <section class="section">
-    <div class="container hero-grid">
-      <div>
-        <span class="eyebrow">Kontakt</span>
-        <h1 class="page-title">Lassen Sie uns sprechen.</h1>
-        <p class="lead">
-          Ich suche eine Gelegenheit im Linux- und Systemumfeld und freue mich über
-          eine persönliche Nachricht zu Ihrer Stelle oder Ihrem Team.
-        </p>
-        <div class="actions">
-          <a class="button button-primary" href="mailto:jobs.danielgreil@gmail.com">E-Mail senden</a>
-          <a class="button" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="button" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="container contact">
+      <span class="eyebrow">Kontakt</span>
+      <h1 class="page-title">Kontaktieren Sie mich</h1>
+
+      <div class="term" id="term">
+        <div class="term-bar" aria-hidden="true">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">daniel@portfolio: ~</span>
         </div>
-        <p class="lead" style="margin-top:1.5rem;">
-          <a href="mailto:jobs.danielgreil@gmail.com">jobs.danielgreil@gmail.com</a>
-        </p>
+
+        <div class="term-body" id="term-body">
+          <div class="term-log" id="term-log" aria-live="polite"></div>
+
+          <form class="term-line" id="term-form" autocomplete="off">
+            <label class="term-prompt" for="term-input">~:$</label>
+            <input
+              class="term-input"
+              id="term-input"
+              name="cmd"
+              value="contact-me.sh"
+              spellcheck="false"
+              autocapitalize="off"
+              aria-describedby="term-hint"
+            />
+          </form>
+          <p class="term-hint" id="term-hint">Enter drücken zum Ausführen. Das Script startet in <span id="term-countdown">8</span>&nbsp;s automatisch.</p>
+        </div>
+
+        <!-- Output of contact-me.sh; also shown when JavaScript is disabled -->
+        <template id="contact-output">
+          <p class="t-muted">Kontaktinformationen werden geladen … <span class="t-ok">OK</span></p>
+          <p>&nbsp;</p>
+          <p>Hallo! Schön, dass Sie hier sind.</p>
+          <p>Ich suche eine Gelegenheit im Linux- und Systemumfeld und freue mich</p>
+          <p>über eine persönliche Nachricht zu Ihrer Stelle oder Ihrem Team.</p>
+          <p>&nbsp;</p>
+          <p>Am besten erreichen Sie mich per E-Mail. Ich antworte in der Regel</p>
+          <p>innerhalb von 2-3 Werktagen.</p>
+          <p>&nbsp;</p>
+          <p><span class="t-key">E-Mail  </span> <a href={`mailto:${email}`}>{email}</a></p>
+          <p><span class="t-key">LinkedIn</span> <a href={linkedin} target="_blank" rel="noopener noreferrer">linkedin.com/in/daniel-greil</a></p>
+          <p><span class="t-key">GitHub  </span> <a href={github} target="_blank" rel="noopener noreferrer">github.com/Da17iel</a></p>
+          <p>&nbsp;</p>
+          <p class="t-muted">Tipp: Geben Sie <span class="t-cmd">help</span> ein, um weitere Befehle zu sehen.</p>
+        </template>
+
+        <noscript>
+          <div class="term-body term-noscript">
+            <p>~:$ contact-me.sh</p>
+            <p>Am besten erreichen Sie mich per E-Mail: <a href={`mailto:${email}`}>{email}</a></p>
+            <p>LinkedIn: <a href={linkedin}>linkedin.com/in/daniel-greil</a></p>
+            <p>GitHub: <a href={github}>github.com/Da17iel</a></p>
+          </div>
+          <style>#term-body { display: none; }</style>
+        </noscript>
       </div>
-      <img class="portrait" src="/images/portrait.jpg" alt="Porträt von Daniel Greil" />
     </div>
   </section>
 </Layout>
+
+<style>
+  .contact .page-title { margin-top: 0.5rem; }
+
+  .term {
+    --t-bg: #0d1117;
+    --t-bar: #161b22;
+    --t-text: #d6deeb;
+    --t-muted: #7d8590;
+    --t-green: #4ade80;
+    --t-blue: #79b8ff;
+    --t-yellow: #e3b341;
+    margin-top: 2rem;
+    max-width: 860px;
+    overflow: hidden;
+    border: 1px solid #30363d;
+    border-radius: 0.85rem;
+    background: var(--t-bg);
+    color: var(--t-text);
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .term-bar {
+    display: flex; align-items: center; gap: 0.45rem;
+    padding: 0.7rem 1rem;
+    background: var(--t-bar);
+    border-bottom: 1px solid #30363d;
+  }
+  .term-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+  .term-dot:nth-child(2) { background: #febc2e; }
+  .term-dot:nth-child(3) { background: #28c840; }
+  .term-title { flex: 1; text-align: center; margin-right: 52px; color: var(--t-muted); font-size: 0.8rem; }
+
+  .term-body { min-height: 340px; padding: 1.1rem 1.25rem 1.4rem; cursor: text; }
+  .term-log :global(p), .term-noscript p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .term-log :global(a), .term-noscript a { color: var(--t-blue); text-decoration: underline; text-underline-offset: 3px; }
+  .term-log :global(a:hover) { color: #a5d6ff; }
+  .term-log :global(.t-prompt), .term-prompt { color: var(--t-green); font-weight: 700; }
+  .term-log :global(.t-muted) { color: var(--t-muted); }
+  .term-log :global(.t-ok) { color: var(--t-green); }
+  .term-log :global(.t-key) { color: var(--t-yellow); white-space: pre; }
+  .term-log :global(.t-cmd) { color: var(--t-text); font-weight: 700; }
+  .term-log :global(.t-err) { color: #ff7b72; }
+
+  .term-line { display: flex; align-items: baseline; gap: 0.6ch; margin: 0; }
+  .term-line[hidden] { display: none; }
+  .term-input {
+    flex: 1; min-width: 0;
+    padding: 0; border: 0; outline: 0;
+    background: transparent; color: var(--t-text);
+    font: inherit; caret-color: var(--t-green);
+  }
+  .term-hint { margin: 1.25rem 0 0; color: var(--t-muted); font-size: 0.8rem; }
+  .term-hint[hidden] { display: none; }
+
+  @media (max-width: 560px) {
+    .term { font-size: 0.82rem; }
+    .term-body { min-height: 300px; padding: 0.9rem; }
+  }
+</style>
+
+<script>
+  const AUTO_RUN_SECONDS = 8;
+
+  const body = document.getElementById('term-body')!;
+  const log = document.getElementById('term-log')!;
+  const form = document.getElementById('term-form') as HTMLFormElement;
+  const input = document.getElementById('term-input') as HTMLInputElement;
+  const hint = document.getElementById('term-hint')!;
+  const countdown = document.getElementById('term-countdown')!;
+  const template = document.getElementById('contact-output') as HTMLTemplateElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let busy = false;
+  let remaining = AUTO_RUN_SECONDS;
+  let timer: number | undefined = window.setInterval(() => {
+    remaining -= 1;
+    countdown.textContent = String(remaining);
+    if (remaining <= 0) run(input.value || 'contact-me.sh', false);
+  }, 1000);
+
+  function stopTimer() {
+    if (timer !== undefined) window.clearInterval(timer);
+    timer = undefined;
+    hint.hidden = true;
+  }
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  function line(html: string) {
+    const p = document.createElement('p');
+    p.innerHTML = html;
+    log.append(p);
+    return p;
+  }
+
+  function escape(text: string) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  async function print(nodes: Iterable<Node>, delay = 70) {
+    for (const node of nodes) {
+      log.append(node.cloneNode(true));
+      body.scrollIntoView({ block: 'nearest' });
+      await sleep(delay);
+    }
+  }
+
+  // Opens a profile linked in the contact output in a new tab and prints the link
+  // as a fallback, in case a popup blocker stops the new tab.
+  function openProfile(host: string, label: string) {
+    const link = template.content.querySelector<HTMLAnchorElement>(`a[href*="${host}"]`);
+    if (!link) return;
+    line(`<span class="t-muted">Öffne ${label} …</span> <a href="${link.href}" target="_blank" rel="noopener noreferrer">${escape(link.textContent ?? link.href)}</a>`);
+    window.open(link.href, '_blank', 'noopener,noreferrer');
+  }
+
+  const commands: Record<string, () => Promise<void> | void> = {
+    'contact-me.sh': async () => {
+      await sleep(350);
+      await print(template.content.querySelectorAll('p'));
+    },
+    help: () => {
+      line('Verfügbare Befehle:');
+      line('  <span class="t-cmd">contact-me.sh</span>  Kontaktinformationen anzeigen');
+      line('  <span class="t-cmd">mail</span>           E-Mail-Programm öffnen');
+      line('  <span class="t-cmd">github</span>         GitHub-Profil öffnen');
+      line('  <span class="t-cmd">linkedin</span>       LinkedIn-Profil öffnen');
+      line('  <span class="t-cmd">whoami</span>         Wer bin ich?');
+      line('  <span class="t-cmd">clear</span>          Terminal leeren');
+    },
+    mail: () => {
+      line('<span class="t-muted">Öffne E-Mail-Programm …</span>');
+      const link = template.content.querySelector<HTMLAnchorElement>('a[href^="mailto:"]');
+      if (link) window.location.href = link.href;
+    },
+    github: () => openProfile('github.com', 'GitHub'),
+    linkedin: () => openProfile('linkedin.com', 'LinkedIn'),
+    whoami: () => { line('Daniel Greil – Junior Linux Systems Engineer'); },
+    clear: () => { log.replaceChildren(); },
+  };
+
+  async function run(raw: string, byUser = true) {
+    if (busy) return;
+    stopTimer();
+    busy = true;
+
+    const cmd = raw.trim().replace(/^\.\//, '');
+    form.hidden = true;
+    line(`<span class="t-prompt">~:$</span> ${escape(raw)}`);
+
+    if (cmd === '') {
+      // empty line, nothing to do
+    } else if (cmd in commands) {
+      await commands[cmd]();
+    } else {
+      line(`<span class="t-err">bash: ${escape(cmd.split(/\s+/)[0])}: Befehl nicht gefunden</span> – versuchen Sie <span class="t-cmd">help</span>`);
+    }
+
+    input.value = '';
+    form.hidden = false;
+    busy = false;
+    // Only refocus after the visitor ran something themselves (avoids popping up mobile keyboards).
+    if (byUser) input.focus({ preventScroll: true });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    run(input.value);
+  });
+
+  // The visitor started typing something else – don't run over their input.
+  input.addEventListener('input', stopTimer);
+
+  // Clicking anywhere in the terminal focuses the prompt (but keep links clickable).
+  body.addEventListener('click', (event) => {
+    if ((event.target as HTMLElement).closest('a')) return;
+    if (!window.getSelection()?.toString()) input.focus();
+  });
+</script>

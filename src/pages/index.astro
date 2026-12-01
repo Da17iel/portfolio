@@ -112,31 +112,31 @@ const tools: Tool[] = [
     name: 'Kubernetes',
     description: 'Container-Orchestrierung und Betrieb von mehreren Clustern.',
     color: '#326ce5',
-    logo: `<svg viewBox="0 0 64 64"><path fill="#326ce5" d="M32 3 55.5 14.3l5.8 25.4-16.3 20.4H19L2.7 39.7l5.8-25.4Z"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="33" r="11"/><path d="M32 33V14M32 33l14.9-11.8M32 33l18.5 4.2M32 33l8.2 17.1M32 33l-8.2 17.1M32 33l-18.5 4.2M32 33 17.1 21.2"/></g><circle cx="32" cy="33" r="3.5" fill="#fff"/></svg>`,
+    logo: '/images/tools/kubernetes.svg',
   },
   {
     name: 'Zabbix',
     description: 'Monitoring von Servern, Diensten und Netzwerken.',
     color: '#d40000',
-    logo: `<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="6" fill="#d40000"/><path fill="#fff" d="M17 15h30v6.5L26.5 42H47v7H17v-6.5L37.5 22H17Z"/></svg>`,
+    logo: '/images/tools/zabbix.svg',
   },
   {
     name: 'Kanidm',
     description: 'Identity Management und zentrale Authentifizierung.',
     color: '#7c3aed',
-    logo: `<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#7c3aed"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="30" r="9"/><path d="M33 30h18M45 30v8M51 30v6"/></g><path fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round" d="M14 48h36"/></svg>`,
+    logo: '/images/tools/kanidm.svg',
   },
   {
     name: 'Ansible',
     description: 'Automatisierung von Konfiguration und Deployments.',
     color: '#ee0000',
-    logo: `<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#1a1a1a"/><path fill="#fff" d="M32.2 13.5c.9 0 1.6.5 2 1.4l11.9 28.6c.1.3.2.6.2.9 0 1.2-.9 2-2 2-.6 0-1.1-.3-1.7-.7L27.8 34.6l-4.6 11.6h-4.6L30.2 14.9c.4-.9 1.1-1.4 2-1.4Zm0 6.2-3.2 8 13.1 10.3Z"/></svg>`,
+    logo: '/images/tools/ansible.svg',
   },
   {
     name: 'Proxmox',
     description: 'Virtualisierung von VMs und LXC-Containern.',
     color: '#e57000',
-    logo: `<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#1f1f1f"/><path fill="#e57000" d="M12 12h11l9 11.5L41 12h11L37.5 32 52 52H41l-9-11.5L23 52H12l14.5-20Z"/><path fill="#fff" d="M23 12l9 11.5L41 12h-5.5L32 16.5 28.5 12Z"/></svg>`,
+    logo: '/images/tools/proxmox.svg',
   },
 ];
 ---
@@ -156,34 +156,6 @@ const tools: Tool[] = [
         </div>
       </div>
       <img class="portrait" src="/images/portrait.jpg" alt="Portrait von Daniel Greil" />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-heading">
-        <h2>Ausgewählte Projekte</h2>
-        <a class="button" href="/projects">Alle Projekte</a>
-      </div>
-      <div class="project-grid">
-        {projects.map((project) => (
-          <a class="project-card" href={`/projects/${project.id}`}>
-            {project.data.image
-              ? <img class="project-cover" src={project.data.image} alt={`Vorschau für ${project.data.title}`} />
-              : <div class="project-cover" aria-hidden="true"></div>}
-            <div class="project-body">
-              <time datetime={project.data.date.toISOString()}>
-                {project.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
-              </time>
-              <h3>{project.data.title}</h3>
-              <p>{project.data.description}</p>
-              <div class="tags">
-                {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
     </div>
   </section>
 
@@ -227,12 +199,40 @@ const tools: Tool[] = [
       <ul class="tool-grid">
         {tools.map((tool) => (
           <li class="tool-card" style={`--tool-color: ${tool.color}`}>
-            <div class="tool-logo" aria-hidden="true" set:html={tool.logo} />
+            <img class="tool-logo" src={tool.logo} alt={`${tool.name} Logo`} width="64" height="64" loading="lazy" />
             <h3>{tool.name}</h3>
             <p>{tool.description}</p>
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <h2>Ausgewählte Projekte</h2>
+        <a class="button" href="/projects">Alle Projekte</a>
+      </div>
+      <div class="project-grid">
+        {projects.map((project) => (
+          <a class="project-card" href={`/projects/${project.id}`}>
+            {project.data.image
+              ? <img class="project-cover" src={project.data.image} alt={`Vorschau für ${project.data.title}`} />
+              : <div class="project-cover" aria-hidden="true"></div>}
+            <div class="project-body">
+              <time datetime={project.data.date.toISOString()}>
+                {project.data.date.toLocaleDateString('de-CH', { year: 'numeric', month: 'long' })}
+              </time>
+              <h3>{project.data.title}</h3>
+              <p>{project.data.description}</p>
+              <div class="tags">
+                {project.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </section>
 
