@@ -1,15 +1,16 @@
 ---
 title: "Homelab on Proxmox"
-description: "Three-node cluster with LXC services and automated backups."
-date: 2026-03-15
-tags: ["Proxmox", "Networking", "Ansible"]
+description: "Proxmox with multiple LXC services and automated backups."
+date: 2026-12-01
+tags: ["Proxmox", "Networking"]
+draft: true
 ---
 
-## Goal
-Why I built it...
+## Ziel
+Was mein Ziel mit meinem Homelab ist. 
 
-## Architecture
+## Service-Architektur
 - Node 1: ...
 
-## Lessons learned
+## Zukünftige Projekte
 ...
