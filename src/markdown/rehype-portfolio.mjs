@@ -64,6 +64,40 @@ function createYouTubeEmbed(value) {
   };
 }
 
+function createPdfEmbed(value) {
+  const [rawSrc, rawTitle] = value.split('|');
+  const src = rawSrc.trim();
+  if (!src.toLowerCase().endsWith('.pdf')) {
+    throw new Error(`Ungültiger PDF-Pfad: "${src}"`);
+  }
+  const title = rawTitle?.trim() || 'PDF-Dokument';
+  const link = {
+    type: 'element',
+    tagName: 'a',
+    properties: { href: src, target: '_blank', rel: 'noopener noreferrer', className: ['button'] },
+    children: [{ type: 'text', value: `${title} öffnen ↗` }],
+  };
+  return {
+    type: 'element',
+    tagName: 'div',
+    properties: { className: ['pdf-embed'] },
+    children: [
+      {
+        type: 'element',
+        tagName: 'object',
+        properties: { data: src, type: 'application/pdf', ariaLabel: title },
+        children: [{
+          type: 'element',
+          tagName: 'p',
+          properties: {},
+          children: [{ type: 'text', value: 'Ihr Browser kann das PDF nicht direkt anzeigen.' }],
+        }],
+      },
+      { type: 'element', tagName: 'p', properties: { className: ['pdf-embed-link'] }, children: [link] },
+    ],
+  };
+}
+
 function transformCallout(node) {
   const callout = structuredClone(node);
   const firstParagraph = callout.children?.find((child) => child.type === 'element' && child.tagName === 'p');
@@ -137,8 +171,11 @@ export default {
     {
       filter: ['p'],
       visit(node, context) {
-        const shortcode = context.textContent(node).trim().match(/^::youtube\[(.+)\]$/)?.[1];
-        return shortcode ? createYouTubeEmbed(shortcode) : undefined;
+        const text = context.textContent(node).trim();
+        const youtube = text.match(/^::youtube\[(.+)\]$/)?.[1];
+        if (youtube) return createYouTubeEmbed(youtube);
+        const pdf = text.match(/^::pdf\[(.+)\]$/)?.[1];
+        return pdf ? createPdfEmbed(pdf) : undefined;
       },
     },
     {

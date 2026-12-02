@@ -30,3 +30,5 @@ Schlussendlich habe ich die **Note 5.4** für diese Arbeit bekommen. Nach der IP
 Unten finden Sie noch eine Leseprobe, der Dokumentation. Ich habe die Namen der beteiligten Experten und Expertinnen aus Datenschutzgründen zensiert.
 
 Innerhalb dieses Dokuments finden Sie eine detaillierte Beschreibung des Projekts und der Gliederung. Bei Fragen stehe ich Ihnen gerne zur Verfügung.
+
+::pdf[/documents/IPA-Bericht-Daniel-Greil-Leseprobe.pdf|IPA Bericht Daniel Greil – Leseprobe]
