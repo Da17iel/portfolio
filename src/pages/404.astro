@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const projects = (await getCollection('projects', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+// Everything a mistyped URL could have meant, for the "Meinten Sie …?" hint.
+const knownPaths = [
+  { path: '/', label: 'Startseite' },
+  { path: '/projects', label: 'Projekte' },
+  { path: '/kontakt', label: 'Kontakt' },
+  ...projects.map((p) => ({ path: `/projects/${p.id}`, label: p.data.title })),
+];
+---
+<Layout title="404 – Seite nicht gefunden | Daniel Greil" description="Diese Seite wurde leider nicht gefunden.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">Fehler 404</span>
+      <h1 class="page-title">Seite nicht gefunden</h1>
+      <p class="lead">Diese Seite wurde leider nicht gefunden.</p>
+      <p class="lead suggestion" id="suggestion" data-known-paths={JSON.stringify(knownPaths)} hidden>
+        Meinten Sie <a id="suggestion-link" href="/"></a>?
+      </p>
+
+      <h2 class="next-heading">Wie möchten Sie weitermachen?</h2>
+      <div class="cards">
+        <a class="card" href="/">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+          </div>
+          <h3>Zur Startseite</h3>
+          <p>Wer ich bin, womit ich arbeite und mein bisheriger Werdegang.</p>
+        </a>
+        <a class="card" href="/projects">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+          <h3>Alle Projekte</h3>
+          <p>Homelab, Linux-Server, Tools und weitere Projekte im Überblick.</p>
+        </a>
+        <a class="card" href="/kontakt">
+          <div class="card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </div>
+          <h3>Kontakt aufnehmen</h3>
+          <p>Sie haben etwas Bestimmtes gesucht? Schreiben Sie mir gerne.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .suggestion a { color: var(--primary); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+  .next-heading { margin: 3rem 0 1.25rem; font-size: 1.35rem; letter-spacing: -0.02em; }
+</style>
+
+<script>
+  const suggestion = document.getElementById('suggestion')!;
+  const knownPaths: { path: string; label: string }[] = JSON.parse(suggestion.dataset.knownPaths ?? '[]');
+
+  let path = location.pathname;
+  try { path = decodeURIComponent(path); } catch { /* keep the raw path */ }
+
+  // Levenshtein distance, good enough to catch typos like /projects/homelb.
+  function distance(a: string, b: string) {
+    const row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = row[0];
+      row[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = row[j];
+        row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return row[b.length];
+  }
+
+  const normalized = path.toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '') || '/';
+  let best = { path: '', label: '', score: Infinity };
+  for (const candidate of knownPaths) {
+    const score = distance(normalized, candidate.path);
+    if (score < best.score) best = { ...candidate, score };
+  }
+  // Only suggest if it looks like a typo, not a completely different URL.
+  if (best.path && best.score <= Math.max(2, Math.floor(best.path.length * 0.3))) {
+    const link = document.getElementById('suggestion-link') as HTMLAnchorElement;
+    link.href = best.path;
+    link.textContent = best.label;
+    suggestion.hidden = false;
+  }
+</script>

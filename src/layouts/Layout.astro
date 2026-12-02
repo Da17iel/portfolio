@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { buildInfo } from '../lib/build-info';
 const {
   title,
   description = 'Portfolio von Daniel Greil, Junior Linux Systems Engineer',
@@ -52,6 +53,9 @@ const currentPath = Astro.url.pathname;
     <footer class="site-footer">
       <div class="container footer-inner">
         <span>© {new Date().getFullYear()} Daniel Greil</span>
+        <span class="deploy-stamp">deployed {buildInfo.commitUrl
+          ? <a href={buildInfo.commitUrl} target="_blank" rel="noopener noreferrer" title="Quellcode dieser Version auf GitHub"><code>{buildInfo.commit}</code></a>
+          : <code>{buildInfo.commit}</code>} · <time datetime={buildInfo.builtAt.toISOString()}>{buildInfo.builtAtLabel}</time></span>
         <span>Junior Linux Systems Engineer</span>
       </div>
     </footer>

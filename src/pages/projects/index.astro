@@ -21,6 +21,11 @@ const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort
         {tags.map((tag) => <button class="tag" type="button" data-tag={tag} aria-pressed="false">{tag}</button>)}
       </div>
 
+      <p class="filter-cmd">
+        <span aria-hidden="true"><span class="t-prompt">~:$</span> <span id="filter-cmd-text">ls ~/projects</span></span>
+        <span class="t-muted" id="filter-count" role="status"># {projects.length} Projekte</span>
+      </p>
+
       <div class="project-grid" id="project-grid">
         {projects.map((p) => <ProjectCard project={p} data-project-tags={p.data.tags.join('|')} />)}
       </div>
@@ -33,6 +38,22 @@ const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort
     const empty = document.getElementById('empty-state');
     const selected = new Set(new URLSearchParams(location.search).get('tags')?.split(',').filter(Boolean) ?? []);
 
+    const cmdText = document.getElementById('filter-cmd-text');
+    const count = document.getElementById('filter-count');
+
+    // Shows the active filter as the shell command that would give the same result.
+    function updateCommand(visible) {
+      if (!cmdText || !count) return;
+      cmdText.replaceChildren('ls ~/projects');
+      if (selected.size) {
+        const pattern = document.createElement('span');
+        pattern.className = 't-str';
+        pattern.textContent = `"${[...selected].join('|')}"`;
+        cmdText.append(` | grep ${selected.size > 1 ? '-E ' : ''}`, pattern);
+      }
+      count.textContent = `# ${visible} ${selected.size ? 'Treffer' : 'Projekte'}`;
+    }
+
     function applyFilters() {
       let visible = 0;
       for (const card of cards) {
@@ -43,6 +64,7 @@ const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort
       }
       buttons.forEach((button) => button.setAttribute('aria-pressed', button.dataset.tag === '' ? String(selected.size === 0) : String(selected.has(button.dataset.tag))));
       if (empty) empty.hidden = visible !== 0;
+      updateCommand(visible);
       const params = new URLSearchParams(location.search);
       if (selected.size) params.set('tags', [...selected].join(',')); else params.delete('tags');
       history.replaceState({}, '', `${location.pathname}${params.toString() ? `?${params}` : ''}`);

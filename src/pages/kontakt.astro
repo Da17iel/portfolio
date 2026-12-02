@@ -18,7 +18,7 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
         </div>
 
         <div class="term-body" id="term-body">
-          <div class="term-log" id="term-log" aria-live="polite"></div>
+          <div class="term-log term-out" id="term-log" aria-live="polite"></div>
 
           <form class="term-line" id="term-form" autocomplete="off">
             <label class="term-prompt" for="term-input">~:$</label>
@@ -54,7 +54,7 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
         </template>
 
         <noscript>
-          <div class="term-body term-noscript">
+          <div class="term-body term-out">
             <p>~:$ contact-me.sh</p>
             <p>Am besten erreichen Sie mich per E-Mail: <a href={`mailto:${email}`}>{email}</a></p>
             <p>LinkedIn: <a href={linkedin}>linkedin.com/in/daniel-greil</a></p>
@@ -68,55 +68,16 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
 </Layout>
 
 <style>
-  .term {
-    --t-bg: #0d1117;
-    --t-bar: #161b22;
-    --t-text: #d6deeb;
-    --t-muted: #7d8590;
-    --t-green: #4ade80;
-    --t-blue: #79b8ff;
-    --t-yellow: #e3b341;
-    margin-top: 2rem;
-    max-width: 860px;
-    overflow: hidden;
-    border: 1px solid #30363d;
-    border-radius: 0.85rem;
-    background: var(--t-bg);
-    color: var(--t-text);
-    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
-    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 0.95rem;
-    line-height: 1.6;
-  }
-  .term-bar {
-    display: flex; align-items: center; gap: 0.45rem;
-    padding: 0.7rem 1rem;
-    background: var(--t-bar);
-    border-bottom: 1px solid #30363d;
-  }
-  .term-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
-  .term-dot:nth-child(2) { background: #febc2e; }
-  .term-dot:nth-child(3) { background: #28c840; }
-  .term-title { flex: 1; text-align: center; margin-right: 52px; color: var(--t-muted); font-size: 0.8rem; }
-
   .term-body {
     min-height: 340px; max-height: min(520px, 70vh);
     overflow-y: auto; overscroll-behavior: contain;
-    padding: 1.1rem 1.25rem 1.4rem; cursor: text;
-    scrollbar-width: thin; scrollbar-color: #30363d transparent;
+    cursor: text;
+    scrollbar-width: thin; scrollbar-color: var(--t-border) transparent;
   }
   .term-body::-webkit-scrollbar { width: 10px; }
-  .term-body::-webkit-scrollbar-thumb { background: #30363d; border-radius: 999px; border: 2px solid var(--t-bg); }
+  .term-body::-webkit-scrollbar-thumb { background: var(--t-border); border-radius: 999px; border: 2px solid var(--t-bg); }
   .term-body::-webkit-scrollbar-thumb:hover { background: #484f58; }
-  .term-log :global(p), .term-noscript p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .term-log :global(a), .term-noscript a { color: var(--t-blue); text-decoration: underline; text-underline-offset: 3px; }
-  .term-log :global(a:hover) { color: #a5d6ff; }
-  .term-log :global(.t-prompt), .term-prompt { color: var(--t-green); font-weight: 700; }
-  .term-log :global(.t-muted) { color: var(--t-muted); }
-  .term-log :global(.t-ok) { color: var(--t-green); }
-  .term-log :global(.t-key) { color: var(--t-yellow); white-space: pre; }
-  .term-log :global(.t-cmd) { color: var(--t-text); font-weight: 700; }
-  .term-log :global(.t-err) { color: #ff7b72; }
+  .term-prompt { color: var(--t-green); font-weight: 700; }
 
   .term-line { display: flex; align-items: baseline; gap: 0.6ch; margin: 0; }
   .term-line[hidden] { display: none; }
@@ -130,8 +91,7 @@ const linkedin = 'https://www.linkedin.com/in/daniel-greil-6b8b63230/';
   .term-hint[hidden] { display: none; }
 
   @media (max-width: 560px) {
-    .term { font-size: 0.82rem; }
-    .term-body { min-height: 300px; padding: 0.9rem; }
+    .term-body { min-height: 300px; }
   }
 </style>
 
