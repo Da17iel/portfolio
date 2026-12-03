@@ -2,7 +2,7 @@
 title: "Seite auf Tor-Netzwerk hosten"
 description: "Ehemalige Portfolio Seite als .onion Domain"
 date: 2026-02-08
-tags: ["Software", "System Engineering"]
+tags: ["Self-Hosting", "Netzwerk"]
 image: "/images/projects/site-as-onion/Tor-Cover.png"
 draft: false
 ---

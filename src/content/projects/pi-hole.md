@@ -2,7 +2,7 @@
 title: "Pi-Hole"
 description: "Netzwerkweites Ad-Blocking"
 date: 2026-01-08
-tags: ["Software", "Hardware", "System Engineering"]
+tags: ["Linux", "Netzwerk", "Self-Hosting", "Hardware"]
 image: "/images/projects/homelab/Raspberry-pi-zero.jpeg"
 draft: false
 ---

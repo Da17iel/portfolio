@@ -2,7 +2,7 @@
 title: "Eigener Ubuntu-Server aus kaputtem Laptop"
 description: "Ubuntu Server aus kaputtem Laptop"
 date: 2026-04-05
-tags: ["Hardware", "System Engineering"]
+tags: ["Linux", "Hardware", "Self-Hosting"]
 image: "/images/projects/laptop-ubuntu-server/title-image.jpg"
 draft: false
 ---

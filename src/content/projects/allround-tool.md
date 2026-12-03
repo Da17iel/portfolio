@@ -2,7 +2,7 @@
 title: "Allround Tool"
 description: "Eine vollständige Webanwendung für Kunden-, Auftrags-, Produkt- und Finanzverwaltung."
 date: 2025-12-17
-tags: ["Software", "System Engineering"]
+tags: ["Webentwicklung", "Automatisierung"]
 image: "/images/projects/allround/AllroundHomepage.png"
 draft: false
 ---

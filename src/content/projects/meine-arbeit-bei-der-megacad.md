@@ -1,8 +1,8 @@
 ---
 title: "Meine IPA + Arbeiten bei der MegaCAD"
-description: "Eine Kurze Zusammenfassung meiner Arbeiten bei der MegaCAD und meiner IPA"
+description: "Eine kurze Zusammenfassung meiner Arbeiten bei der MegaCAD und meiner IPA"
 date: 2026-01-13
-tags: ["Software", "System Engineering"]
+tags: ["CAD", "Webentwicklung", "Netzwerk"]
 image: "/images/MegaCAD-firma-von-aussen-alt.png"
 draft: false
 ---
@@ -65,7 +65,7 @@ Unten findet sich eine Auflistung der generellen Hauptaufgaben, welche ich inner
 - IT- und CAD-Support für Kunden
 
 ## Projekte bei der MegaCAD
-In den Beiträgen unten stelle ich ein paar Projekte vor, welche ich während meiner Arbeitszeit bei dem MegaCAD Center (Schweiz), absolvieren durfte.
+In den Beiträgen unten stelle ich ein paar Projekte vor, welche ich während meiner Arbeitszeit beim MegaCAD Center (Schweiz) absolvieren durfte.
 
 - [Verschraubungsmodul für das MegaCAD](/projects/verschraubungsmodul)
 - [CADx.ch Website](/projects/cadxch)

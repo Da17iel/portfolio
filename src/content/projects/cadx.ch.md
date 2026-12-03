@@ -2,7 +2,7 @@
 title: "CADx.ch Website"
 description: "CADx.ch Website"
 date: 2026-01-13
-tags: ["Software", "System Engineering"]
+tags: ["Webentwicklung", "Automatisierung"]
 image: "/images/projects/cadx.ch/cadx-website.png"
 draft: false
 ---

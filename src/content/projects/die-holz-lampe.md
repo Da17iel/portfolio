@@ -2,7 +2,7 @@
 title: "Die Holz-Lampe"
 description: "Selbst gebaute Lampe aus Holz"
 date: 2025-12-17
-tags: ["Hardware"]
+tags: ["Hardware", "CAD"]
 image: "/images/projects/holz-lampe/holz-lampe-fertig-2.jpg"
 draft: false
 ---

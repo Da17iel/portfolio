@@ -2,7 +2,7 @@
 title: "Homelab on Proxmox"
 description: "Proxmox with multiple LXC services and automated backups."
 date: 2026-12-01
-tags: ["Proxmox", "Networking"]
+tags: ["Linux", "Self-Hosting", "Netzwerk"]
 draft: true
 ---
 

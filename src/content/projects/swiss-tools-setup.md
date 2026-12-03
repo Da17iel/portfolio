@@ -2,7 +2,7 @@
 title: "Swiss Tools Setup"
 description: "Windows Installer Setupdatei für die MegaCAD SwissTools"
 date: 2026-01-08
-tags: ["Software", "System Engineering"]
+tags: ["C#", "CAD"]
 image: "/images/projects/swiss-tools/SwissTools-installation.png"
 draft: false
 ---

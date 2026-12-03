@@ -2,7 +2,7 @@
 title: "WV-Tool"
 description: "Kundenverwaltungstool für die interne praktische Arbeit bei MegaCAD."
 date: 2026-01-08
-tags: ["Software", "System Engineering"]
+tags: ["Webentwicklung"]
 image: "/images/projects/wv-tool/WV-Tool-Homepage.png"
 draft: false
 ---

@@ -2,7 +2,7 @@
 title: "Homelab"
 description: "Mein Homelab zu Hause stand Januar 2026"
 date: 2026-01-08
-tags: ["Software", "System Engineering"]
+tags: ["Self-Hosting", "Netzwerk"]
 image: "/images/projects/homelab/synology.jpeg"
 draft: false
 ---

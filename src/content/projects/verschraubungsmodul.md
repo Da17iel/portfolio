@@ -2,7 +2,7 @@
 title: "Verschraubungsmodul für das MegaCAD"
 description: "Selbst programmiertes C# Addon für das MegaCAD Programm"
 date: 2026-01-13
-tags: ["Software", "System Engineering"]
+tags: ["C#", "CAD"]
 image: "/images/projects/verschraubungsmodul/Verschraubungsmodul.png"
 draft: false
 ---
