@@ -21,14 +21,14 @@ Hier sind ein paar kleinere Projekte, die ich im Elektro-Bereich gemacht habe.
 
 ![Arduino Projekt](/images/projects/arduino/arduino-4.png)
 
-<video src="/images/projects/arduino/Arduino-Ultraschall.mp4" autoplay loop muted playsinline></video>
+<video data-src="/images/projects/arduino/Arduino-Ultraschall.mp4" width="848" height="478" autoplay loop muted playsinline preload="none"></video>
 
 Ein einfaches Projekt, welches mithilfe von Ultraschallsensoren den Abstand zur Hand misst
 
-<video src="/images/projects/arduino/Arduino-Motor.mp4" controls preload="metadata"></video>
+<video data-src="/images/projects/arduino/Arduino-Motor.mp4" width="478" height="850" controls preload="none"></video>
 
 Hier wird ein Stepper Motor mithilfe eines separaten Moduls angesteuert.
 
-<video src="/images/projects/arduino/Arduino-LED.mp4" controls preload="metadata"></video>
+<video data-src="/images/projects/arduino/Arduino-LED.mp4" width="1920" height="1080" controls preload="none"></video>
 
 Mein erstes Projekt. Ein einfaches Blinken der LED Lichter.

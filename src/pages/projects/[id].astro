@@ -29,3 +29,27 @@ const { Content } = await render(project);
     </div>
   </section>
 </Layout>
+
+<script>
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('video[data-src]')];
+  const loadVideo = (video: HTMLVideoElement) => {
+    const source = video.dataset.src;
+    if (!source) return;
+    video.src = source;
+    video.removeAttribute('data-src');
+    video.load();
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || !(entry.target instanceof HTMLVideoElement)) return;
+        loadVideo(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '300px' });
+    videos.forEach((video) => observer.observe(video));
+  } else {
+    videos.forEach(loadVideo);
+  }
+</script>

@@ -154,6 +154,13 @@ export default {
   name: 'portfolio-markdown',
   element: [
     {
+      filter: ['img'],
+      visit(node, context) {
+        context.setProperty(node, 'loading', 'lazy');
+        context.setProperty(node, 'decoding', 'async');
+      },
+    },
+    {
       filter: ['a'],
       visit(node, context) {
         const href = node.properties?.href;
