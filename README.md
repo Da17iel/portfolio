@@ -66,11 +66,5 @@ npm run preview
 Das statische Ergebnis liegt in `dist/`.
 
 ## Deployment
-
-### GitHub Pages
-
-Astro mit der Base-URL des Repositorys konfigurieren, danach `npm run build`. Den Inhalt von `dist/` auf den `gh-pages`-Branch oder über einen GitHub Actions Workflow veröffentlichen.
-
-### Vercel
-
-Das Repository in Vercel importieren. Vercel erkennt Astro automatisch und verwendet Build-Befehl `npm run build` sowie Output-Verzeichnis `dist`.
+This project was deployed using CI/CD with GitHub Actions.  
+See the `.github/workflows/deploy.yml` file.
