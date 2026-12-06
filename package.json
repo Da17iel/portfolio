@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check:content-images": "node scripts/check-content-images.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
