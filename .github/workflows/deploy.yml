@@ -18,6 +18,8 @@ jobs:
       - run: npm ci
       - name: Check content images
         run: npm run check:content-images
+      - name: Type check
+        run: npm run check
       - name: Test build
         run: npm run build
 
