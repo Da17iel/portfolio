@@ -3,9 +3,29 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check content images
+        run: npm run check:content-images
+      - name: Type check
+        run: npm run check
+      - name: Test build
+        run: npm run build
+
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v4
