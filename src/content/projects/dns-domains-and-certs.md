@@ -43,6 +43,44 @@ Die Anfragen kann ich jetzt vom lokalen DNS auf meine Nginx Proxy Manager Instan
 Unter Access-Lists kann ich jetzt eine Regel hinzufügen, welche es nur Computern innerhalb meines Netzwerkes erlaubt, diese Website zu erreichen. 
 Dies ermöglicht es mir, meine internen Dienste von innerhalb meines Netzwerks mit einem validen DNS‑Namen und HTTPS‑Zertifikat zu erreichen. 
 
+### DNS über die VPN Verbindung
+Da ich mich oft mit meinem eigenen Open-VPN-Server verbinde, war es mir auch wichtig, dass die internen Domainnamen auch über die VPN-Verbindung erreichbar sind.  
+
+![OpenVPN Verbindung](/images/projects/dns-and-ssl-cert/openvpn-connection.png)
+
+Die Lösung dafür ist eigentlich recht simpel.  
+
+Hierfür muss nur die OpenVPN‑Konfigurationsdatei (*.ovpn) bearbeitet werden.  
+Die Nutzer des VPNs verbinden sich mithilfe dieser Datei mit dem Netzwerk.
+
+Folgende Zeile muss dafür bearbeitet werden. 
+
+```
+dev tun
+tls-client
+
+remote <openvpn-adresse> <port>
+
+dhcp-option DNS <internal-dns-server>  <---- Diese Zeile
+
+...
+
+<ca>
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+...
+-----END CERTIFICATE-----
+
+</ca>
+
+```
+
+Hier wird die IP-Adresse des DNS‑Servers in die `<internal-dns-server>` Variable geschrieben.  
+
+Jetzt laufen die Anfragen auch über den internen DNS‑Server. Dies ermöglicht es den VPN-Nutzern, alle internen Adressen zu erreichen. 
+
 ## Sicherheitsbedenken
 Die internen Dienste nur mit einer Nginx Proxy Manager Regel abzusichern, wäre in einem grösseren Unternehmen **keine** Option.  
 
